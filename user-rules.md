@@ -28,6 +28,15 @@ The agent does not know if it is correct until something checks the work.
 - If the agent starts exploring files or topics it does not need, stop it and point it at the right ones.
 - If context compaction happens mid-task, start a new chat. Point it at the plan and the relevant files, not the whole transcript.
 
+### Voice chat (23 Dec 2026)
+
+Voice binds to the Agent chat where you start the call; handoffs run in that thread only ([Voice chat](https://cursor.com/docs/agent/voice-chat)). Start the call in a coordination chat, not the slice implement chat.
+
+- **On voice:** architecture, scope, quick status checks while a slice runs in another chat.
+- **In the text implement chat:** reads, edits, verify, plan closeout. Avoid voice-driven implementation in the coordination thread — handoffs load tool output and diffs you want to keep clear for the next decision.
+- Voice search/history is limited to that agent in that chat; for another thread use `@Chats` ([Prompting agents](https://cursor.com/docs/agent/prompting)).
+- Calls hang up after ~10 minutes of your silence while the agent has no work in progress; daily limit (retry time in-app); signed-in account required (not API key). Dictation (mic → text, you send) is not voice chat (waveform, spoken agent).
+
 ## First message template
 
 **Where rules live (do not duplicate):**
