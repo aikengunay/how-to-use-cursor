@@ -18,6 +18,7 @@ DESIGN_SKILLS=(
 
 PERSONAL_SKILLS=(
   ui-anti-slop
+  app-store-audit
 )
 
 INSTALL_DESIGN=0

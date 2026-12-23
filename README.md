@@ -6,7 +6,7 @@ This folder is the source of truth for a small **Cursor operating system**: how 
 
 1. **Clone** this repo.
 2. **User Rules** — paste [`user-rules.md`](user-rules.md) once in Cursor Settings → Rules → User Rules (append to your existing git/PR rules).
-3. **Skills** — `chmod +x install-global.sh && ./install-global.sh`. Add `--design` for color/type skills; add `--personal` for `ui-anti-slop` (UI anti-template tells).
+3. **Skills** — `chmod +x install-global.sh && ./install-global.sh`. Add `--design` for color/type skills; add `--personal` for `ui-anti-slop` (UI anti-template tells) and `app-store-audit` (store pre-submission review).
 4. **Thermos** — install from the Cursor marketplace (on-review only).
 5. **Optional:** [Mobbin MCP](design-with-agents.md), [DeepSeek worker](deepseek-worker-setup.md).
 6. **Product repos** — read [`products.md`](products.md) for the delivery lens, existing-repo guardrails, and worker defaults.
@@ -106,6 +106,7 @@ Repos that already have handbooks, optional `AGENTS.md` patterns, and per-produc
 - **Grill** vague features (`grill-requirements`). **Architecture** for “where does this live?”
 - **Simplify code** after a big generation (`simplify-ai-slop`). **Clean prose** after you draft client copy (`no-ai-slop`). **UI pass** — attach `/ui-anti-slop` when implementing or reviewing screens.
 - **Mobile QA** — browser MCP for web; Maestro flows in the product repo before ship (see above).
+- **Store audit** — `/app-store-audit` before TestFlight or App Store / Play upload. Opt-in personal skill; playbook checkout stays in `Projects/tools/app-store-compliance`. Do not install the submit hook unless asked.
 - **Thermos** only on merge-ready / PR / “review this branch.” One review tool per review chat (do not also fire Bugbot unless you want a second pass).
 - **UI** — click the flow. One screenshot is not done. Look: [`design-with-agents.md`](design-with-agents.md) (Mobbin + tokens; galleries in [`design-references.md`](design-references.md)). Shell and CSS stay on Composer unless the plan already lists grid, type, and what not to copy. DeepSeek does not see Mobbin.
 
@@ -129,7 +130,7 @@ Found a GitHub repo or skill pack? Open a **new** Agent chat and paste [`adopt-e
 | [`products.md`](products.md) | Client lens, existing-repo guardrails, DeepSeek default-off |
 | [`skills/`](skills/) | Source for the six OS skills (`no-ai-slop` vendored from [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)) |
 | [`design-skills/`](design-skills/) | Opt-in color and type skills (`--design` on install) |
-| [`personal-skills/`](personal-skills/) | Opt-in `ui-anti-slop` (`--personal` on install) |
+| [`personal-skills/`](personal-skills/) | Opt-in `ui-anti-slop` and `app-store-audit` (`--personal` on install) |
 | [`deepseek-worker-setup.md`](deepseek-worker-setup.md) | Fresh-machine + MCP setup for optional DeepSeek worker |
 | [`deepseek-worker-prompt.md`](deepseek-worker-prompt.md) | Cost-mode start prompt + session cost report |
 | [`deepseek-mcp-server/`](deepseek-mcp-server/) | MCP server source (`install.sh` → `~/.cursor/deepseek-mcp-server`) |
